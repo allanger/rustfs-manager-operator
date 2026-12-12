@@ -27,7 +27,7 @@ jobs:
         if: (github.event_name != 'release')
         run: |-
           export BRANCH=${GITHUB_HEAD_REF:-${GITHUB_REF#refs/heads/}}
-          export SHA="+$(git rev-parse --short HEAD)"
+          export SHA="-dev-$(git rev-parse --short HEAD)"
           echo "BRANCH=${BRANCH}" >> "${GITHUB_ENV}"
           echo "SHA=${SHA}" >> "${GITHUB_ENV}"
 
